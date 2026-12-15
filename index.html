@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App de Notas — Rediseño UX/UI</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="contenedor">
+    <header class="cabecera">
+      <img src="img/banner.png" alt="Libreta abierta con apuntes y lápiz">
+      <h1>Mis notas</h1>
+      <p class="ayuda">Escribe una nota breve y elige una categoría. No se guardan notas vacías.</p>
+    </header>
+
+    <form id="form-nota" class="panel" novalidate>
+      <fieldset>
+        <legend>Nueva nota</legend>
+
+        <label for="titulo-nota">Título o asunto</label>
+        <input id="titulo-nota" name="titulo" type="text" required placeholder="Ej. Repasar accesibilidad">
+
+        <label for="categoria-nota">Categoría</label>
+        <select id="categoria-nota" name="categoria" required>
+          <option value="">Selecciona una categoría</option>
+          <optgroup label="Estudio">
+            <option value="Laboratorio">Laboratorio</option>
+            <option value="Lectura">Lectura</option>
+          </optgroup>
+          <optgroup label="Organización">
+            <option value="Pendientes">Pendientes</option>
+            <option value="Ideas">Ideas</option>
+          </optgroup>
+        </select>
+
+        <label for="contenido-nota">Contenido de la nota</label>
+        <textarea id="contenido-nota" name="contenido" rows="3" required placeholder="Escribe aquí los detalles..."></textarea>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="submit" id="btn-guardar" class="btn-primario">Guardar nota</button>
+        <button type="button" id="btn-limpiar" class="btn-secundario">Limpiar campos</button>
+      </div>
+    </form>
+
+    <section class="panel" aria-labelledby="titulo-lista">
+      <div class="barra-estado">
+        <h2 id="titulo-lista">Notas guardadas</h2>
+        <div id="estado-app" class="mensaje" role="status" aria-live="polite"></div>
+        <button type="button" id="btn-deshacer" class="btn-deshacer" hidden>Deshacer eliminación</button>
+      </div>
+
+      <ul id="lista-notas" class="lista-notas"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
